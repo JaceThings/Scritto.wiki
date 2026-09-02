@@ -12,7 +12,7 @@ Re-run the sweep with `bun research/run-cases.ts` against a dev server; it rewri
 
 **The long-travel rows show the travel allowance at work.** `supercalifragilisticlight` → `light` keeps `light` and slides it 422px, SwiftUI's behaviour, copied on purpose. `11` → `1,001` keeps both digits and pays 74px for the separator that pushes them apart, the one case the floating-run allowance exists for.
 
-**A few results are judgement calls rather than clear wins.** `nineteen` → `twenty` keeps the shared `en` and slides it 86px, and `Offline` → `Online` keeps `Oline` around the `ff` that leaves. Both sit inside the travel budget and read fine at speed, but look at them in [the studio](Testing) before touching the matcher's constants.
+**A few results are judgement calls rather than clear wins.** `nineteen` → `twenty` keeps the shared `en` and slides it 86px, and `Offline` → `Online` keeps `Oline` around the `ff` that leaves. Both sit inside the travel budget and read fine at speed, but look at them before touching the matcher's constants.
 
 **The `Shape` group is the only place the strings are deliberately nonsense.** Those are the alignments the matcher has to get right, and real words would hide which rule fired.
 

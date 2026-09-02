@@ -97,4 +97,4 @@ ghost survives, px from box RIGHT: -8:0.90 -7:0.77 -6:0.65 -5:0.54 -4:0.42 -3:0.
 
 That is a fade in numbers. A cut is `1.00` followed by `0.00`.
 
-Three checks hold the line: `/resize` audits every card on every frame and reads 0.0px of escape, `check:stress` fails if a ghost draws over a neighbour, and `check:versus` holds the whole engine within 1.03× of upstream on ink. `check:stress` models the clip line as the host's edge, not the band's box. The band's box is deliberately wider, so modelling it as the limit would let a real cut through unnoticed.
+Two checks hold the line: `check:stress` fails if a ghost draws over a neighbour, and `check:versus` holds the whole engine within 1.03× of upstream on ink. `check:stress` models the clip line as the host's edge, not the band's box. The band's box is deliberately wider, so modelling it as the limit would let a real cut through unnoticed.

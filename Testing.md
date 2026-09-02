@@ -9,11 +9,12 @@ bun run check:flow    # the words around a value
 bun run check:churn   # interruption: what a second update must not break
 bun run check:versus  # parity against the upstream this forked from
 bun run check:docs    # the behavioural claims the documentation makes
+bun run check:size    # the README's size table against the built packages
 ```
 
-`STRESS_URL` and its siblings point the harnesses at another build, a deployed one for instance. The `check:` commands assert.
+`STRESS_URL` and its siblings point the harnesses at another build, a deployed one for instance. The `check:` commands assert. `check:size` is the one that needs no browser: it builds the packages, gzips what ships and fails if the README's table has drifted from it.
 
-The dev pages `/versus`, `/edges`, `/suite` and `/look` are served by `bun run play` but are not built into the deployed site. The checks drive them against the dev server.
+The dev pages `/versus`, `/suite` and `/look` are served by `bun run play` but are not built into the deployed site. The checks drive them against the dev server.
 
 ## `bun run check:stress`
 
@@ -33,19 +34,9 @@ Interruption. Fifteen transitions redraw only what changed. Eighteen kept-run po
 
 ## `bun run check:docs`
 
-Guards the behavioural claims the documentation makes, which are the ones that go quietly false. Eight of them: that `scrittochange` fires twice on a real change and not at all on an unchanged value, that the `value` setter does not animate while `update()` does, that the box animations live on the host rather than in the shadow tree, that a formatted number keeps the glyphs that did not change, that an offscreen element updates without animating, that the options apply as set, and that `prefers-reduced-motion` updates the value without motion. The last one runs in its own emulated context.
+Guards the behavioural claims the documentation makes, which are the ones that go quietly false. Ten of them: that `scrittochange` fires twice on a real change and not at all on an unchanged value, that the `value` setter does not animate while `update()` does, that the box animations live on the host rather than in the shadow tree, that a formatted number keeps the glyphs that did not change, that an offscreen element updates without animating, that `edgeFade` leaves roomy text unfaded on `auto`, forces the band on `always` and refuses it on `never`, that a value breaks between its words and never inside one, that the options apply as set, and that `prefers-reduced-motion` updates the value without motion. The last one runs in its own emulated context.
 
 **A signature check would catch none of this.** Every identifier the docs name exists and is spelled correctly, and the documentation was still wrong about what happens when a value is unchanged. Names going stale is not the failure mode. Behavioural claims going stale is.
-
-## `/edges`
-
-Twenty-one awkward cases in a grid, most on their own clock and never stopping: the widest glyph this font stack renders against the narrowest, a width re-aimed every 90ms against a 590ms roll, digits crossing a group separator, sign flips, decimals arriving, empty and back, whitespace only, ZWJ emoji and skin tones, combining marks, right-to-left, mixed scripts, Thai and Devanagari clusters, sixty characters against one, a prefix and suffix kept either side, a value in running copy inside a flow, three hosts sharing a line, an overshooting spring over 1.4s, a value counting at 16ms, and two changes 8ms apart.
-
-**The bounce card climbs, and feeding it random numbers is not a simplification.** `trend: 0` reads a roll's direction off the value, so unrelated random numbers send every roll the opposite way to the last, which reads as jitter and has nothing to do with the spring. Measured as reversals in an entering glyph's vertical travel, where an overshoot is legitimately one: 2.76 per glyph on random values against 1.24 climbing, and turning the bounce off makes it worse, not better, at 3.05. The flipping direction is its own card, on purpose.
-
-**Every card audits itself whenever it goes idle**, which is the point of the page: the value on screen is the value it was handed, the host is wearing none of the inline styles a width transition puts on it (display, width, text-indent, margin-inline-end, flex-shrink, text-align, data-shrink-clip), and no glyph has settled outside the box the value is measured to occupy. Against the host's own box, not the card's: a long value with no spaces in it is meant to run past a narrow card. A dot goes red and stays red with what it caught, and a banner catches anything thrown or rejected.
-
-Storm runs every card at once for ten seconds. Measured over one: 21 cards, 4,519 changes, nothing caught, no errors.
 
 ## `bun run check:versus`
 

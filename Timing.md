@@ -15,6 +15,8 @@ linear(0,.1052,.3155,.532,.7112,.8414,.9265,.9765,1.0023,1.013,1.0151,
 
 `bounce: true` swaps in the same shape with more of it: a 4.5% overshoot, same duration.
 
+**Judge a bounce on values that move one way.** `trend: 0` reads a roll's direction off the value, so unrelated random numbers send every roll the opposite way to the last, which reads as jitter and has nothing to do with the spring. Measured as reversals in an entering glyph's vertical travel, where the overshoot itself is legitimately one: 2.76 per glyph on random values against 1.24 climbing, and turning the bounce off makes it worse, at 3.05.
+
 ## Duration: one glyph, not the whole change
 
 **`transition.duration` is one glyph's animation, not the whole change.** The last glyph starts late, so the transition as a whole runs longer:

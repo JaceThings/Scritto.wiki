@@ -23,4 +23,4 @@ Scritto animates text in place. Give an element a new value and only the glyphs 
 
 - [What SwiftUI does](What-SwiftUI-Does): the Apple study, and the two places Scritto differs on purpose
 - [Measured cases](Measured-Cases): sixty-five value changes, each with what it kept and how far that travelled
-- [Testing](Testing): four check harnesses, the studio, and the dev pages they drive
+- [Testing](Testing): six check harnesses and the dev pages they drive
