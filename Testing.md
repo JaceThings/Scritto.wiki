@@ -11,7 +11,7 @@ bun run check:versus  # parity against the upstream this forked from
 bun run check:docs    # the behavioural claims the documentation makes
 ```
 
-`STRESS_URL` and its siblings point the harnesses at another build, a deployed one for instance. The `check:` commands assert. `/studio` does not: it is hand-driven, and it draws the mark rather than the roll.
+`STRESS_URL` and its siblings point the harnesses at another build, a deployed one for instance. The `check:` commands assert.
 
 The dev pages `/versus`, `/edges`, `/suite` and `/look` are served by `bun run play` but are not built into the deployed site. The checks drive them against the dev server.
 
@@ -36,14 +36,6 @@ Interruption. Fifteen transitions redraw only what changed. Eighteen kept-run po
 Guards the behavioural claims the documentation makes, which are the ones that go quietly false. Eight of them: that `scrittochange` fires twice on a real change and not at all on an unchanged value, that the `value` setter does not animate while `update()` does, that the box animations live on the host rather than in the shadow tree, that a formatted number keeps the glyphs that did not change, that an offscreen element updates without animating, that the options apply as set, and that `prefers-reduced-motion` updates the value without motion. The last one runs in its own emulated context.
 
 **A signature check would catch none of this.** Every identifier the docs name exists and is spelled correctly, and the documentation was still wrong about what happens when a value is unchanged. Names going stale is not the failure mode. Behavioural claims going stale is.
-
-## `/studio`
-
-**Not automated: this is the mark builder.** Two slabs, each a square given a thickness and turned in 3D, drawn as projected polygons rather than as a CSS transform, so what is on screen is the file. Turn, tilt and roll are per slab, and the square, the thickness, the gap, the camera's distance and the shading are shared. Sixteen starting points sit under the stage, and Shuffle draws a fresh pair from the ranges that read as a mark rather than a mess.
-
-The camera sits on +z looking back at the origin, so a point nearer the lens is magnified by `camera / (camera - z)` and a face whose normal turns away from it is dropped before anything is drawn. Faces are sorted back to front and tinted against a fixed light, which is what makes a slab read as solid rather than as an outline.
-
-Export gives the SVG, a PNG at up to 12×, or the SVG on the clipboard. Both come from the same generator, the viewBox is measured off the ink with the padding you set, and nothing is drawn behind it, so the PNG is transparent.
 
 ## `/edges`
 
